@@ -1,6 +1,9 @@
 from django.http import HttpResponse
 from .model import UserProfile
 from django.views.decorators.csrf import csrf_exempt
+from .model import UserProfile
+from .serializer import UserProfileSerializer
+from rest_framework import viewsets
 
 
 def user_home(request):
@@ -31,3 +34,10 @@ def getUserInfo(request,username):
         user_info=f"Username: {user.username}, Email: {user.email}, First Name: {user.first_name}, Last Name: {user.last_name}, Date Joined: {user.date_joined}, DOB: {user.dob}"
         #print(user_info)
         return HttpResponse(user_info,status=200)
+
+
+class UserViewSet(viewsets. ModelViewSet):
+    queryset = UserProfile.objects.all()
+    serializer_class = UserProfileSerializer
+
+    

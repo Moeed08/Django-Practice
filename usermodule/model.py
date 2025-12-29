@@ -8,3 +8,5 @@ class UserProfile(models.Model):
     last_name=models.CharField(max_length=30)
     date_joined=models.DateTimeField(null=True,blank=True)
     dob=models.DateField(null=True, blank=True)
+
+    
